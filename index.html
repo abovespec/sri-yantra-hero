@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Yantra Light Sculpture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; background: #161616; overflow: hidden; }
+
+  .hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  /* Base layer: warm white sculpture */
+  .layer {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .layer--base   { background-image: url('BaseImage.png'); z-index: 10; }
+  .layer--reveal { background-image: url('RevealImage.png'); z-index: 30; pointer-events: none; }
+
+  /* Soft vignette so the photo edges melt into the page background */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+      rgba(22,22,22,0) 45%,
+      rgba(22,22,22,0.55) 80%,
+      rgba(22,22,22,0.9) 100%);
+  }
+
+  /* ---- Text around the light ---- */
+  .copy {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    color: #e9e4da;
+  }
+
+  .copy__title {
+    position: absolute;
+    top: 7vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+    letter-spacing: 0.14em;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 0 30px rgba(255, 240, 210, 0.25);
+  }
+
+  .copy__tagline {
+    position: absolute;
+    top: calc(7vh + clamp(3rem, 6vw, 5.6rem));
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: clamp(0.85rem, 1.3vw, 1.15rem);
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #ded7c9;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 0 18px rgba(0,0,0,0.6);
+    white-space: nowrap;
+  }
+
+  .copy__side {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #cfc8bb;
+    max-width: 13em;
+    line-height: 2;
+  }
+  .copy__side--left  { left: 7vw;  text-align: left; }
+  .copy__side--right { right: 7vw; text-align: right; }
+
+  .copy__side::before {
+    content: '';
+    display: block;
+    width: 3.5em;
+    height: 1px;
+    background: linear-gradient(90deg, #cfc8bb, transparent);
+    margin-bottom: 1.2em;
+    opacity: 0.6;
+  }
+  .copy__side--right::before {
+    margin-left: auto;
+    background: linear-gradient(270deg, #cfc8bb, transparent);
+  }
+
+  .copy__hint {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.72rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #7d776c;
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.45; }
+    50%      { opacity: 1; }
+  }
+
+  /* Custom cursor dot so cursor:none still gives a point of focus */
+  .cursor-dot {
+    position: absolute;
+    z-index: 50;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 252, 245, 0.9);
+    box-shadow: 0 0 18px 4px rgba(255, 245, 220, 0.45);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 720px) {
+    .copy__side--left  { top: auto; bottom: 16vh; left: 8vw; transform: none; }
+    .copy__side--right { top: auto; bottom: 16vh; right: 8vw; transform: none; }
+    .copy__title { white-space: normal; width: 90vw; }
+    .copy__tagline { white-space: normal; width: 90vw; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="layer layer--base"></div>
+  <div class="layer layer--reveal" id="revealLayer"></div>
+  <div class="vignette"></div>
+
+  <div class="copy">
+    <h1 class="copy__title">Sri Yantra Light Sculpture</h1>
+    <p class="copy__tagline">Ancient sacred geometry reimaged</p>
+    <p class="copy__side copy__side--left">Available in 4&nbsp;sizes</p>
+    <p class="copy__side copy__side--right">Customize to match your&nbsp;mood</p>
+    <p class="copy__hint">Move the light to feel the colors</p>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas id="maskCanvas" style="display:none; position:absolute; inset:0; pointer-events:none;"></canvas>
+</section>
+
+<script>
+(function () {
+  // --- The cursor spotlight reveal (core mechanic) ---
+  const SPOTLIGHT_R = 260;
+
+  const revealLayer = document.getElementById('revealLayer');
+  const maskCanvas  = document.getElementById('maskCanvas');
+  const cursorDot   = document.getElementById('cursorDot');
+  const ctx = maskCanvas.getContext('2d');
+
+  const mouse  = { x: -999, y: -999 };  // raw
+  const smooth = { x: -999, y: -999 };  // eased
+  let rafId = null;
+
+  function sizeCanvas() {
+    maskCanvas.width  = window.innerWidth;
+    maskCanvas.height = window.innerHeight;
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function drawMask(x, y) {
+    ctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+
+    const grad = ctx.createRadialGradient(x, y, 0, x, y, SPOTLIGHT_R);
+    grad.addColorStop(0,    'rgba(255,255,255,1)');
+    grad.addColorStop(0.4,  'rgba(255,255,255,1)');
+    grad.addColorStop(0.6,  'rgba(255,255,255,0.75)');
+    grad.addColorStop(0.75, 'rgba(255,255,255,0.4)');
+    grad.addColorStop(0.88, 'rgba(255,255,255,0.12)');
+    grad.addColorStop(1,    'rgba(255,255,255,0)');
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, SPOTLIGHT_R, 0, Math.PI * 2);
+    ctx.fill();
+
+    const url = maskCanvas.toDataURL();
+    revealLayer.style.maskImage = `url(${url})`;
+    revealLayer.style.webkitMaskImage = `url(${url})`;
+    revealLayer.style.maskSize = '100% 100%';
+    revealLayer.style.webkitMaskSize = '100% 100%';
+  }
+
+  function loop() {
+    smooth.x += (mouse.x - smooth.x) * 0.1;
+    smooth.y += (mouse.y - smooth.y) * 0.1;
+
+    drawMask(smooth.x, smooth.y);
+
+    cursorDot.style.left = smooth.x + 'px';
+    cursorDot.style.top  = smooth.y + 'px';
+
+    rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+
+  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+})();
+</script>
+
+</body>
+</html>
